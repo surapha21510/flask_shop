@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Online Store</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header>
+        <p>
+        <h1>My Online Store</h1>
+        </p>
+        <p>
+        <h3>รายการสินค้าของเรา</h3>
+        </p>
+    </header>
+    <main class="container">
+        <h2>Products</h2>
+        <div class="product-grid">
+            {% for item in products %}
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename=item.image)}}"
+                    alt={{item.name}}
+                    width="300"
+                    height="200">
+                    <div class="product-info">
+                        <h3>{{item.description}}</h3>
+                        <p>รหัสสินค้า : {{item.id}}</p>
+                        <p>{{item.detail}}</p>
+                        <h3 class="price">
+                            ฿{{item.price}}
+                        </h3>
+                        <button><a href="{{ url_for('second', product_id=item.id) }}">
+                        ดูรายละเอียด
+                        </a></button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+    <footer>
+        <p>
+            <h3>Copyright My Online Store</h3>
+        </p>
+    </footer>
+</body>
+</html>

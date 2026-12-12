@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดสินค้า</title>
+    <link rel="stylesheet" href="../static/css/detail_style.css">
+</head>
+<body>
+    <header>
+        <p>รายละเอียดสินค้า</p>
+    </header>
+    <main class="detail-container">
+    <div class="detail-card">
+        <div class="detail-image">
+            <img src="{{url_for('static',filename=product.image)}}">
+        </div>
+       <div class="detail-info">
+    <h2>{{ product.name }}</h2>
+
+    <p>รหัสสินค้า : {{ product.id }}</p>
+
+    <hr>
+
+    <p>{{ product.description }}</p>
+    <p>{{ product.detail }}</p>
+
+    <hr>
+
+    <p class="price">฿ {{ product.price }}</p>
+
+    <a href="/" class="back-btn">
+        กลับหน้ารายการสินค้า
+    </a>
+</div>
+    </div>
+    </main>
+</body>
+</html>
